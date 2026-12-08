@@ -1,0 +1,15 @@
+boomerang\Main.class
+boomerang\IServer.class
+boomerang\Game.class
+boomerang\SocketClient.class
+boomerang\ScoreSheet.class
+boomerang\BoomerangAustralia.class
+boomerang\IClient.class
+boomerang\BotClient.class
+boomerang\SocketServer.class
+boomerang\NetworkException.class
+boomerang\CardFormatter.class
+boomerang\ConsoleClient.class
+boomerang\Card.class
+boomerang\GameClient.class
+boomerang\Player.class
