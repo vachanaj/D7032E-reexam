@@ -1,0 +1,108 @@
+classDiagram
+direction TB
+class GameEngine {
+  +play(players, controllers) Standings
+}
+class Round {
+  +play(hands) contexts
+}
+class Dealer {
+  +deal(deck, players, leftovers) Deal
+}
+class RoundScorer {
+  +score(contexts, sheets, choices)
+}
+class Ranking {
+  +rank(players, sheets, tieBreaker) Standings
+}
+class PlayerSheet {
+  totalScore
+  visitedSites
+  usedChoices
+}
+class Card {
+  siteId
+  region
+  throwNumber
+  symbols
+}
+class EditionDefinition {
+  <<interface>>
+  +cards()
+  +regions()
+  +roundRules()
+  +choiceRules()
+  +bonuses()
+  +tieBreaker()
+}
+class AustraliaEdition
+class ScoringRule {
+  <<interface>>
+  +score(ctx, sheet) int
+}
+class ChoiceScoringRule {
+  <<interface>>
+  +options(ctx, sheet) Map
+}
+class GameBonus {
+  <<interface>>
+  +award(sheets) Map
+}
+class TieBreaker {
+  <<interface>>
+  +compare(a, b) int
+}
+class PassingStrategy {
+  <<interface>>
+  +handRecipient(seat, n, round)
+  +catchRecipient(seat, n, round)
+}
+class GameListener {
+  <<interface>>
+  +onEvent(event)
+}
+class PlayerController {
+  <<interface>>
+  +chooseThrow(view)
+  +chooseDraft(view)
+  +chooseOption(request)
+  +notify(event)
+}
+class Transport {
+  <<interface>>
+  +send(message)
+  +receive() Message
+}
+GameEngine --> Round : creates per round
+GameEngine --> EditionDefinition
+GameEngine --> Dealer
+GameEngine --> PassingStrategy
+GameEngine --> PlayerController
+GameEngine --> RoundScorer
+GameEngine --> Ranking
+GameEngine --> GameListener
+Round --> PassingStrategy
+Round --> PlayerController
+RoundScorer --> ScoringRule
+RoundScorer --> GameBonus
+RoundScorer --> PlayerSheet
+Ranking --> TieBreaker
+EditionDefinition <|.. AustraliaEdition
+EditionDefinition --> Card : provides
+EditionDefinition --> ScoringRule : provides
+EditionDefinition --> ChoiceScoringRule : provides
+EditionDefinition --> GameBonus : provides
+EditionDefinition --> TieBreaker : provides
+ScoringRule <|.. ThrowCatchAbsDiffRule
+ScoringRule <|.. SitesRule
+ScoringRule <|.. ThresholdDoubleRule
+ScoringRule <|.. PairRule
+ChoiceScoringRule <|.. CountTableRule
+GameBonus <|.. RegionBonus
+TieBreaker <|.. ThrowCatchTieBreaker
+PassingStrategy <|.. LeftOnlyPassing
+PlayerController <|.. BotController
+PlayerController <|.. ConsoleController
+PlayerController <|.. RemoteController
+RemoteController --> Transport
+Transport <|.. TcpTransport
